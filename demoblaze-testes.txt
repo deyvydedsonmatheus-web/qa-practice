@@ -1,0 +1,87 @@
+TESTES MANUAIS - DEMOBLAZE.COM
+
+1. CADASTRO DE USUÁRIO (SIGN UP)
+
+COMPORTAMENTO OBSERVADO
+
+- Ao clicar em "Sign Up", é exibida uma janela modal contendo os campos:
+  - Username
+  - Password
+
+- Após realizar o cadastro com sucesso, o sistema exibe o alerta:
+  "Sign up successful."
+
+- Após o cadastro, o usuário não é autenticado automaticamente no sistema, sendo necessário realizar login manualmente.
+
+- Caso o usuário feche a janela de cadastro e a abra novamente, os dados digitados anteriormente continuam preenchidos nos campos.
+
+- A janela de cadastro possui duas opções de fechamento:
+  - Botão "X"
+  - Botão "Close"
+
+- Ao recarregar a página, os campos do formulário são limpos.
+
+- Ao inserir um Username com muitos caracteres, o cadastro não é concluído e nenhuma mensagem de erro é exibida ao usuário.
+
+- O mesmo comportamento ocorre no campo Password quando muitos caracteres são inseridos.
+
+- É possível criar usuários aparentemente iguais utilizando espaços em branco no Username.
+
+  Exemplos:
+  - usuario
+  - usuario
+  -  usuario
+
+- Mesmo após o cadastro ser concluído com sucesso, os campos permanecem preenchidos com os dados anteriormente inseridos.
+
+
+PROBLEMAS IDENTIFICADOS
+
+1. VALIDAÇÃO INSUFICIENTE DE CAMPOS
+
+O sistema não possui validação clara para:
+- limite mínimo/máximo de caracteres;
+- quantidade de espaços;
+- tratamento de espaços antes/depois do texto.
+
+
+2. FALTA DE FEEDBACK AO USUÁRIO
+
+Quando os campos excedem o limite esperado de caracteres:
+- o cadastro não é realizado;
+- nenhuma mensagem de erro é exibida.
+
+Isso pode causar confusão ao usuário.
+
+
+3. PROBLEMAS DE USABILIDADE (UX)
+
+- Campos continuam preenchidos após:
+  - fechar a janela;
+  - concluir cadastro.
+
+- Usuário não é autenticado automaticamente após criar a conta.
+
+
+SUGESTÕES DE MELHORIA
+
+1. Adicionar campo de confirmação de senha.
+
+2. Definir limite mínimo e máximo de caracteres para:
+   - Username
+   - Password
+
+3. Exibir mensagens claras de erro para entradas inválidas.
+
+4. Realizar limpeza automática dos campos:
+   - ao fechar a janela;
+   - após cadastro realizado com sucesso.
+
+5. Implementar validação de espaços em branco:
+   - impedir espaços antes do primeiro caractere;
+   - limitar espaços consecutivos;
+   - tratar espaços no início e final do Username.
+
+6. Perguntar confirmação ao usuário antes de fechar a janela contendo dados preenchidos.
+
+7. Realizar login automático após cadastro concluído com sucesso.
