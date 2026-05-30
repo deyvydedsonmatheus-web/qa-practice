@@ -30,7 +30,7 @@ COMPORTAMENTO OBSERVADO
   Exemplos:
   - usuario
   - usuario
-  -  usuario
+  -  usuário
 
 - Mesmo após o cadastro ser concluído com sucesso, os campos permanecem preenchidos com os dados anteriormente inseridos.
 
@@ -43,7 +43,6 @@ O sistema não possui validação clara para:
 - limite mínimo/máximo de caracteres;
 - quantidade de espaços;
 - tratamento de espaços antes/depois do texto.
-
 
 2. FALTA DE FEEDBACK AO USUÁRIO
 
@@ -85,3 +84,59 @@ SUGESTÕES DE MELHORIA
 6. Perguntar confirmação ao usuário antes de fechar a janela contendo dados preenchidos.
 
 7. Realizar login automático após cadastro concluído com sucesso.
+
+
+
+
+
+
+
+2. LOGIN DE USUARIO (SIGN IN):
+
+
+PROBLEMAS IDENTIFICADOS:
+
+1. AUSÊNCIA DE BLOQUEIO APÓS MÚLTIPLAS TENTATIVAS DE LOGIN
+
+- O sistema permite mais de 15 tentativas consecutivas de senha incorreta.
+- Não há bloqueio temporário da conta, captcha ou qualquer mecanismo de proteção contra ataques de força bruta.
+
+Impacto:
+- Possível vulnerabilidade de segurança.
+- Facilita tentativas automatizadas de descoberta de senha.
+
+
+2. RETENÇÃO DE DADOS SENSÍVEIS NO FORMULÁRIO
+
+- Ao fechar a janela de Login e abri-la novamente, os campos permanecem preenchidos.
+- A senha digitada também permanece visível no campo de senha.
+
+Impacto:
+- Risco de exposição de credenciais em dispositivos compartilhados.
+- Experiência de usuário inadequada.
+
+
+3. MENSAGENS DE ERRO INCONSISTENTES
+
+- Quando o Username é inválido e a senha é válida, o sistema informa "Wrong Password".
+- Quando o Username é válido e a senha é inválida, o sistema informa "Wrong Password".
+- Quando o Username possui caracteres diferentes dos cadastrados, o sistema informa "User does not exist".
+
+Impacto:
+- Permite inferir se um usuário existe ou não no sistema.
+- Pode auxiliar ataques de enumeração de usuários.
+
+
+4. FALTA DE PADRONIZAÇÃO NAS MENSAGENS DE AUTENTICAÇÃO
+
+- O sistema apresenta mensagens diferentes para falhas de login semelhantes.
+- O ideal seria utilizar uma única mensagem genérica para falhas de autenticação.
+
+Exemplo:
+"Invalid username or password."
+
+Impacto:
+- Melhora a segurança.
+- Evita exposição desnecessária de informações sobre usuários cadastrados.
+
+ 
